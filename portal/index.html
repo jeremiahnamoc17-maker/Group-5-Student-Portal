@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PHINMA ST. JUDE COLLEGE — Sign In</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            seagreen: {
+              50: '#eefbf6',
+              100: '#d5f5e7',
+              200: '#aeebd2',
+              300: '#79dab6',
+              400: '#42c295',
+              500: '#20b2aa',
+              600: '#2e8b57',
+              700: '#176b50',
+              800: '#135440',
+              900: '#0f3d3e',
+              950: '#082526',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Base font and smooth rendering */
+    body {
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Animated organic wave ribbon floating effect */
+    @keyframes floatSlow {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(-10px) rotate(1.5deg);
+      }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      50% {
+        transform: translateY(10px) rotate(-1.5deg);
+      }
+    }
+
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0.45;
+        transform: scale(0.92);
+      }
+      50% {
+        opacity: 1;
+        transform: scale(1.1);
+      }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 9s ease-in-out infinite;
+    }
+
+    .animate-float-reverse {
+      animation: floatReverse 11s ease-in-out infinite;
+    }
+
+    .animate-twinkle {
+      animation: twinkle 3.8s ease-in-out infinite;
+    }
+
+    .animate-twinkle-delay {
+      animation: twinkle 4.6s ease-in-out 1.2s infinite;
+    }
+
+    /* Custom checkbox styling */
+    .custom-checkbox:checked {
+      background-color: #2e8b57;
+      border-color: #2e8b57;
+      background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+      background-size: 100% 100%;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    /* Subtle sea green gradient button */
+    .btn-seagreen {
+      background: linear-gradient(135deg, #2e8b57 0%, #20b2aa 100%);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+
+    .btn-seagreen:hover {
+      filter: brightness(1.05);
+      box-shadow: 0 10px 25px -5px rgba(32, 178, 170, 0.35), 0 8px 10px -6px rgba(46, 139, 87, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .btn-seagreen:active {
+      transform: translateY(0px);
+    }
+
+    /* Right panel sea green artistic background */
+    .creative-bg {
+      background: radial-gradient(circle at 88% 85%, #6ee7b7 0%, #20b2aa 32%, #176b50 66%, #0f3d3e 100%);
+    }
+  </style>
+</head>
+<body class="bg-white text-slate-900 min-h-screen overflow-x-hidden">
+  <!-- Main Split Layout Container -->
+  <div class="min-h-screen w-full flex flex-col lg:flex-row">
+    
+    <!-- LEFT PANEL: Brand Header & Login Form -->
+    <main class="w-full lg:w-1/2 flex flex-col justify-center items-center px-6 py-12 sm:px-12 md:px-16 lg:px-20 bg-white">
+      <div class="w-full max-w-md">
+        
+        <!-- Brand Header -->
+        <header class="flex items-center gap-3.5 mb-12">
+          <!-- Clean Geometric SVG Logo Icon in Sea Green -->
+          <div class="flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-xl bg-seagreen-50 shadow-sm ring-1 ring-seagreen-200/70">
+            <svg width="26" height="26" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="logoGrad1" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#20B2AA" />
+                  <stop offset="100%" stop-color="#2E8B57" />
+                </linearGradient>
+                <linearGradient id="logoGrad2" x1="36" y1="0" x2="0" y2="36" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#79DAB6" />
+                  <stop offset="100%" stop-color="#176B50" />
+                </linearGradient>
+              </defs>
+              <!-- Faceted geometric hexagon/prism mark -->
+              <path d="M18 3L31 10.5V25.5L18 33L5 25.5V10.5L18 3Z" fill="url(#logoGrad1)" fill-opacity="0.18"/>
+              <path d="M18 5L29 11.5L18 18L7 11.5L18 5Z" fill="url(#logoGrad2)"/>
+              <path d="M18 18L29 11.5V24.5L18 31V18Z" fill="url(#logoGrad1)"/>
+              <path d="M18 18L7 11.5V24.5L18 31V18Z" fill="#0F3D3E" fill-opacity="0.88"/>
+            </svg>
+          </div>
+          <span class="text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 leading-tight">
+            PHINMA ST. JUDE COLLEGE
+          </span>
+        </header>
+
+        <!-- Welcome Heading -->
+        <section class="mb-8">
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 mb-2">
+            Welcome back
+          </h1>
+          <p class="text-sm sm:text-base text-slate-500">
+            Please enter your details to sign in.
+          </p>
+        </section>
+
+        <!-- Inline Status Feedback Message (Hidden by default) -->
+        <div
+          id="statusMessage"
+          role="status"
+          aria-live="polite"
+          class="hidden mb-6 rounded-xl border px-4 py-3 text-sm font-medium transition-all duration-300"
+        ></div>
+
+        <!-- Login Form -->
+        <form id="loginForm" class="space-y-5" novalidate>
+          
+          <!-- Email Address Field -->
+          <div>
+            <label for="email" class="block text-sm font-semibold text-slate-800 mb-1.5">
+              Email Address
+            </label>
+            <div class="relative">
+              <!-- Envelope Icon -->
+              <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+                </svg>
+              </span>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                required
+                autocomplete="email"
+                placeholder="you@example.com"
+                class="w-full rounded-xl border border-slate-300 bg-white pl-11 pr-4 py-3 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition-all duration-200 focus:border-seagreen-600 focus:outline-none focus:ring-4 focus:ring-seagreen-500/15"
+              />
+            </div>
+          </div>
+
+          <!-- Password Field -->
+          <div>
+            <div class="flex items-center justify-between mb-1.5">
+              <label for="password" class="block text-sm font-semibold text-slate-800">
+                Password
+              </label>
+              <a
+                href="#forgot-password"
+                id="forgotPasswordLink"
+                class="text-sm font-semibold text-seagreen-600 hover:text-seagreen-700 transition-colors"
+              >
+                Forgot password?
+              </a>
+            </div>
+            <div class="relative">
+              <!-- Lock Icon -->
+              <span class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3.5 text-slate-400">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+                </svg>
+              </span>
+              <input
+                type="password"
+                id="password"
+                name="password"
+                required
+                autocomplete="current-password"
+                placeholder="••••••••••••"
+                class="w-full rounded-xl border border-slate-300 bg-white pl-11 pr-11 py-3 text-sm text-slate-900 placeholder-slate-400 shadow-sm transition-all duration-200 focus:border-seagreen-600 focus:outline-none focus:ring-4 focus:ring-seagreen-500/15"
+              />
+              <!-- Password Visibility Toggle Button -->
+              <button
+                type="button"
+                id="togglePassword"
+                aria-label="Toggle password visibility"
+                class="absolute inset-y-0 right-0 flex items-center pr-3.5 text-slate-400 hover:text-seagreen-600 transition-colors focus:outline-none"
+              >
+                <!-- Eye Icon (Show) -->
+                <svg id="eyeIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                </svg>
+                <!-- Eye Slash Icon (Hide) -->
+                <svg id="eyeOffIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.98 8.223A10.477 10.477 0 001.934 12C3.226 16.338 7.244 19.5 12 19.5c.993 0 1.953-.138 2.863-.395M6.228 6.228A10.45 10.45 0 0112 4.5c4.756 0 8.773 3.162 10.065 7.498a10.523 10.523 0 01-4.293 5.774M6.228 6.228L3 3m3.228 3.228l3.65 3.65m7.894 7.894L21 21m-3.228-3.228l-3.65-3.65m0 0a3 3 0 10-4.243-4.243m4.242 4.242L9.88 9.88" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Remember Me Checkbox -->
+          <div class="flex items-center pt-1">
+            <input
+              id="remember"
+              name="remember"
+              type="checkbox"
+              class="custom-checkbox h-4 w-4 appearance-none rounded border border-slate-300 bg-white transition-colors focus:outline-none focus:ring-2 focus:ring-seagreen-500/30 cursor-pointer"
+            />
+            <label for="remember" class="ml-2.5 block text-sm font-medium text-slate-700 cursor-pointer select-none">
+              Remember me
+            </label>
+          </div>
+
+          <!-- Primary Log In Button -->
+          <button
+            type="submit"
+            id="submitBtn"
+            class="btn-seagreen w-full rounded-xl py-3.5 px-4 text-sm font-semibold text-white shadow-md focus:outline-none focus:ring-4 focus:ring-seagreen-500/30 cursor-pointer mt-2"
+          >
+            Log In
+          </button>
+        </form>
+
+        <!-- Divider & Footer Link -->
+        <footer class="mt-8 pt-6 border-t border-slate-200 text-center">
+          <p class="text-sm text-slate-600">
+            Don't have an account?
+            <a
+              href="#signup"
+              id="signUpLink"
+              class="font-semibold text-seagreen-600 hover:text-seagreen-700 transition-colors ml-1"
+            >
+              Sign up
+            </a>
+          </p>
+        </footer>
+
+      </div>
+    </main>
+
+    <!-- RIGHT PANEL: Creative Sea Green Side Visual -->
+    <aside class="creative-bg relative w-full lg:w-1/2 min-h-[420px] lg:min-h-screen overflow-hidden flex items-center justify-center p-8 sm:p-12">
+      
+      <!-- Ambient glowing sea green / mint orbs -->
+      <div class="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-seagreen-900/70 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -right-16 w-[28rem] h-[28rem] rounded-full bg-emerald-200/35 blur-3xl"></div>
+      <div class="pointer-events-none absolute top-1/3 left-1/4 w-72 h-72 rounded-full bg-teal-300/25 blur-3xl"></div>
+
+      <!-- Abstract Organic 3D-like Translucent Ribbon / Wave Artwork (SVG) -->
+      <svg
+        class="pointer-events-none absolute inset-0 w-full h-full object-cover"
+        viewBox="0 0 800 900"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+      >
+        <defs>
+          <!-- Flowing ribbon stroke gradient -->
+          <linearGradient id="ribbonMain" x1="120" y1="120" x2="720" y2="780" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#A7F3D0" stop-opacity="0.85" />
+            <stop offset="40%" stop-color="#2DD4BF" stop-opacity="0.65" />
+            <stop offset="75%" stop-color="#5EEAD4" stop-opacity="0.75" />
+            <stop offset="100%" stop-color="#CCFBF1" stop-opacity="0.9" />
+          </linearGradient>
+
+          <!-- Translucent fill for glass ribbon body -->
+          <linearGradient id="ribbonGlass" x1="100" y1="200" x2="700" y2="700" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#99F6E4" stop-opacity="0.22" />
+            <stop offset="50%" stop-color="#20B2AA" stop-opacity="0.08" />
+            <stop offset="100%" stop-color="#6EE7B7" stop-opacity="0.28" />
+          </linearGradient>
+
+          <!-- Soft organic 3D floating droplet gradient -->
+          <radialGradient id="blobGrad1" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#CCFBF1" stop-opacity="0.9" />
+            <stop offset="50%" stop-color="#20B2AA" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#0F3D3E" stop-opacity="0.15" />
+          </radialGradient>
+
+          <radialGradient id="blobGrad2" cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#A7F3D0" stop-opacity="0.85" />
+            <stop offset="60%" stop-color="#2E8B57" stop-opacity="0.35" />
+            <stop offset="100%" stop-color="#0F3D3E" stop-opacity="0.08" />
+          </radialGradient>
+
+          <!-- Outer soft glow filter -->
+          <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="12" result="blur" />
+            <feComposite in="SourceGraphic" in2="blur" operator="over" />
+          </filter>
+        </defs>
+
+        <!-- Secondary background flowing wave arc (top-left to bottom-right) -->
+        <path
+          d="M-40 160 C160 40, 280 280, 420 120 C560 -40, 680 180, 840 90"
+          stroke="#99F6E4"
+          stroke-opacity="0.22"
+          stroke-width="34"
+          stroke-linecap="round"
+        />
+        <path
+          d="M-60 720 C120 560, 290 820, 470 760 C650 700, 720 880, 860 760"
+          stroke="#6EE7B7"
+          stroke-opacity="0.2"
+          stroke-width="28"
+          stroke-linecap="round"
+        />
+
+        <!-- Main organic looping 3D glass ribbon -->
+        <g class="animate-float-slow" style="transform-origin: center;">
+          <!-- Outer soft glowing aura -->
+          <path
+            d="M150 260 C140 110, 320 130, 420 185 C530 245, 650 70, 685 215 C725 380, 635 470, 645 605 C655 755, 495 795, 385 735 C270 670, 185 835, 130 695 C75 555, 165 440, 150 260 Z"
+            stroke="url(#ribbonMain)"
+            stroke-width="18"
+            stroke-opacity="0.28"
+            filter="url(#softGlow)"
+          />
+          <!-- Main translucent glass shape -->
+          <path
+            d="M150 260 C140 110, 320 130, 420 185 C530 245, 650 70, 685 215 C725 380, 635 470, 645 605 C655 755, 495 795, 385 735 C270 670, 185 835, 130 695 C75 555, 165 440, 150 260 Z"
+            fill="url(#ribbonGlass)"
+            stroke="url(#ribbonMain)"
+            stroke-width="3.5"
+          />
+        </g>
+
+        <!-- Secondary interlocking wave loop -->
+        <g class="animate-float-reverse" style="transform-origin: center;">
+          <path
+            d="M115 320 C115 170, 290 190, 395 230 C520 278, 635 120, 675 265 C715 410, 585 480, 595 620 C605 760, 445 775, 345 715 C240 650, 155 770, 110 635 C65 500, 115 430, 115 320 Z"
+            stroke="#CCFBF1"
+            stroke-opacity="0.45"
+            stroke-width="2"
+          />
+        </g>
+
+        <!-- Floating 3D-style translucent organic droplets / beans -->
+        <path
+          class="animate-float-slow"
+          d="M210 285 C235 245, 285 250, 270 285 C255 320, 230 335, 200 325 C175 317, 190 315, 210 285 Z"
+          fill="url(#blobGrad1)"
+        />
+        <path
+          class="animate-float-reverse"
+          d="M545 245 C580 230, 620 265, 595 305 C575 335, 555 290, 530 275 C510 263, 520 255, 545 245 Z"
+          fill="url(#blobGrad2)"
+        />
+        <path
+          class="animate-float-slow"
+          d="M215 620 C245 595, 285 630, 270 675 C255 715, 210 695, 195 660 C185 635, 195 635, 215 620 Z"
+          fill="url(#blobGrad1)"
+          opacity="0.82"
+        />
+        <ellipse
+          class="animate-float-reverse"
+          cx="435"
+          cy="140"
+          rx="32"
+          ry="16"
+          transform="rotate(-18 435 140)"
+          fill="url(#blobGrad1)"
+          opacity="0.7"
+        />
+
+        <!-- Sparkling 4-point stars & glowing dots -->
+        <g class="animate-twinkle" transform="translate(115, 170)">
+          <path d="M0 -24 C2 -6, 6 -2, 24 0 C6 2, 2 6, 0 24 C-2 6, -6 2, -24 0 C-6 -2, -2 -6, 0 -24 Z" fill="#CCFBF1" fill-opacity="0.85" />
+        </g>
+        <g class="animate-twinkle-delay" transform="translate(680, 740)">
+          <path d="M0 -28 C2 -7, 7 -2, 28 0 C7 2, 2 7, 0 28 C-2 7, -7 2, -28 0 C-7 -2, -2 -7, 0 -28 Z" fill="#A7F3D0" fill-opacity="0.9" />
+        </g>
+        <g class="animate-twinkle" transform="translate(555, 315)">
+          <path d="M0 -14 C1.5 -3.5, 3.5 -1.5, 14 0 C3.5 1.5, 1.5 3.5, 0 14 C-1.5 3.5, -3.5 1.5, -14 0 C-3.5 -1.5, -1.5 -3.5, 0 -14 Z" fill="#FFFFFF" fill-opacity="0.9" />
+        </g>
+        <g class="animate-twinkle-delay" transform="translate(160, 125)">
+          <path d="M0 -10 C1 -2.5, 2.5 -1, 10 0 C2.5 1, 1 2.5, 0 10 C-1 2.5, -2.5 1, -10 0 C-2.5 -1, -1 -2.5, 0 -10 Z" fill="#CCFBF1" fill-opacity="0.75" />
+        </g>
+
+        <!-- Small glowing starlight particles -->
+        <circle cx="110" cy="495" r="4" fill="#CCFBF1" fill-opacity="0.8" class="animate-twinkle" />
+        <circle cx="675" cy="145" r="4.5" fill="#A7F3D0" fill-opacity="0.75" class="animate-twinkle-delay" />
+        <circle cx="120" cy="775" r="3.5" fill="#FFFFFF" fill-opacity="0.7" class="animate-twinkle" />
+        <circle cx="610" cy="545" r="3" fill="#CCFBF1" fill-opacity="0.75" class="animate-twinkle-delay" />
+      </svg>
+
+      <!-- Centered Foreground Text -->
+      <div class="relative z-10 max-w-md text-center text-white px-4">
+        <h2 class="text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight leading-tight mb-5 drop-shadow-sm">
+          Unlock your<br />creative momentum
+        </h2>
+        <p class="text-sm sm:text-base text-seagreen-50/95 leading-relaxed max-w-sm mx-auto drop-shadow-sm">
+          Manage your projects and collaborate seamlessly in one unified workspace.
+        </p>
+      </div>
+    </aside>
+
+  </div>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    (function () {
+      const loginForm = document.getElementById('loginForm');
+      const emailInput = document.getElementById('email');
+      const passwordInput = document.getElementById('password');
+      const togglePasswordBtn = document.getElementById('togglePassword');
+      const eyeIcon = document.getElementById('eyeIcon');
+      const eyeOffIcon = document.getElementById('eyeOffIcon');
+      const statusMessage = document.getElementById('statusMessage');
+      const submitBtn = document.getElementById('submitBtn');
+      const forgotPasswordLink = document.getElementById('forgotPasswordLink');
+      const signUpLink = document.getElementById('signUpLink');
+
+      // Helper to show inline feedback banner
+      function showStatus(text, type) {
+        statusMessage.textContent = text;
+        statusMessage.classList.remove(
+          'hidden',
+          'bg-red-50',
+          'border-red-200',
+          'text-red-700',
+          'bg-seagreen-50',
+          'border-seagreen-200',
+          'text-seagreen-800',
+          'bg-slate-50',
+          'border-slate-200',
+          'text-slate-700'
+        );
+
+        if (type === 'error') {
+          statusMessage.classList.add('bg-red-50', 'border-red-200', 'text-red-700');
+        } else if (type === 'success') {
+          statusMessage.classList.add('bg-seagreen-50', 'border-seagreen-200', 'text-seagreen-800');
+        } else {
+          statusMessage.classList.add('bg-slate-50', 'border-slate-200', 'text-slate-700');
+        }
+      }
+
+      // Toggle Password Visibility
+      togglePasswordBtn.addEventListener('click', function () {
+        const isPassword = passwordInput.getAttribute('type') === 'password';
+        passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+        eyeIcon.classList.toggle('hidden', isPassword);
+        eyeOffIcon.classList.toggle('hidden', !isPassword);
+      });
+
+      // Handle Form Submission
+      loginForm.addEventListener('submit', function (event) {
+        event.preventDefault();
+
+        const email = emailInput.value.trim();
+        const password = passwordInput.value.trim();
+
+        if (!email || !password) {
+          showStatus('Please enter both your email address and password.', 'error');
+          return;
+        }
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(email)) {
+          showStatus('Please enter a valid email address.', 'error');
+          emailInput.focus();
+          return;
+        }
+
+        // Brief loading feedback
+        const originalText = submitBtn.textContent;
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Signing in...';
+
+        setTimeout(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = originalText;
+          showStatus('Welcome back! You have successfully signed in to PHINMA St. Jude College.', 'success');
+        }, 650);
+      });
+
+      // Helpful inline messages for secondary links
+      forgotPasswordLink.addEventListener('click', function (event) {
+        event.preventDefault();
+        showStatus('Password reset instructions can be requested through your campus IT portal.', 'info');
+      });
+
+      signUpLink.addEventListener('click', function (event) {
+        event.preventDefault();
+        showStatus('New student and faculty accounts are provisioned by PHINMA St. Jude College Registrar.', 'info');
+      });
+    })();
+  </script>
+</body>
+</html>
